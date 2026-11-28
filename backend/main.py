@@ -65,6 +65,11 @@ class StatusIn(BaseModel):
 
 
 # ---- routes ----
+@app.get("/")
+def root():
+    return {"app": "Meeting Action Tracker API", "health": "/api/health", "docs": "/docs"}
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
